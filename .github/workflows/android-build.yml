@@ -1,0 +1,146 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    env:
+      V: 4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Tao du an
+        run: |
+          mkdir game
+          base64 -d <<'DATA' | tar -xJ -C game
+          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
+          WgaMrLHEZ/sCAAAAAARZWg==
+          DATA
+          test -f game/project.godot
+      - name: Cai Godot
+        run: |
+          U=https://github.com/godotengine/godot/releases/download/$V-stable
+          wget -q $U/Godot_v$V-stable_linux.x86_64.zip $U/Godot_v$V-stable_export_templates.tpz
+          unzip -q Godot_v$V-stable_linux.x86_64.zip
+          mv Godot_v$V-stable_linux.x86_64 godot
+          T=$HOME/.local/share/godot/export_templates/$V.stable
+          mkdir -p $T && unzip -q -j Godot_v$V-stable_export_templates.tpz -d $T
+      - name: Cau hinh Android
+        run: |
+          keytool -genkeypair -keystore $HOME/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=Debug"
+          mkdir -p $HOME/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > $HOME/.config/godot/editor_settings-4.4.tres
+      - name: Xuat APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /home/runner/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          ./godot --headless --path game --import
+          ./godot --headless --path game --export-debug Android $PWD/island_zero.apk 2>&1 | tee build.log
+          test -s island_zero.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: island-zero-apk, path: island_zero.apk }
